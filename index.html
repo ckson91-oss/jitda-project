@@ -67,7 +67,7 @@
       <aside class="quiz-side">
         <div class="panel side-card timer-card"><h3>남은 시간</h3><div class="timer-ring" id="timerRing">1:30</div><p class="muted-note">시간이 끝나면 답안이 마감돼요.</p></div>
         <div class="panel side-card"><h3>이번 학습</h3><div class="side-stat"><span>푼 문항</span><strong id="statDone">0 / 10</strong></div><div class="side-stat"><span>맞힌 문항</span><strong id="statCorrect">0</strong></div><div class="side-stat"><span>남은 문항</span><strong id="statRemain">10</strong></div></div>
-        <div class="panel side-card"><h3>함께 걷는 순간</h3><div class="walk-gallery" aria-label="산책 사진 모음"><div class="gallery-frame"><img class="gallery-image" id="walkGalleryImage" src="/assets/gallery/walk-photo-1.webp" alt="보호자와 함께 산책하는 반려견"><button class="gallery-control prev" id="galleryPrev" type="button" aria-label="이전 사진">‹</button><button class="gallery-control next" id="galleryNext" type="button" aria-label="다음 사진">›</button></div><div class="gallery-caption"><span>산책·훈련 사진 모음</span><span id="galleryCount" aria-live="polite">1 / 15</span></div><div class="gallery-dots" id="galleryDots" aria-label="사진 선택"></div></div><p class="walk-photo-note">산책과 훈련 순간을 보며 잠깐 쉬어가요. 한 장씩 넘겨 보세요!</p></div>
+        <div class="panel side-card"><h3>함께 걷는 순간</h3><div class="walk-gallery" aria-label="산책 사진 모음"><div class="gallery-frame"><img class="gallery-image" id="walkGalleryImage" src="/assets/gallery/walk-photo-1.webp" alt="보호자와 함께 산책하는 반려견"><button class="gallery-control prev" id="galleryPrev" type="button" aria-label="이전 사진">‹</button><button class="gallery-control next" id="galleryNext" type="button" aria-label="다음 사진">›</button></div><div class="gallery-caption"><span>산책·훈련 사진 모음</span><span id="galleryCount" aria-live="polite">1 / 20</span></div><div class="gallery-dots" id="galleryDots" aria-label="사진 선택"></div></div><p class="walk-photo-note">산책과 훈련 순간을 보며 잠깐 쉬어가요. 한 장씩 넘겨 보세요!</p></div>
       </aside>
     </section>
     <section id="result" class="result hidden" aria-live="polite"></section>
@@ -131,7 +131,7 @@ let order=[],index=0,timeLeft=90,clock=null,selected=null,answered=false,score=0
 const RECORDS_KEY="walk-manners-learning-records-v1";
 let currentStudent=null;
 const $=id=>document.getElementById(id);
-const galleryPhotos=Array.from({length:15},(_,i)=>`/assets/gallery/walk-photo-${i+1}.webp`);
+const galleryPhotos=Array.from({length:20},(_,i)=>`/assets/gallery/walk-photo-${i+1}.webp`);
 let galleryIndex=0;
 function setGalleryPhoto(next){galleryIndex=(next+galleryPhotos.length)%galleryPhotos.length;const image=$("walkGalleryImage");image.src=galleryPhotos[galleryIndex];image.alt=`보호자와 함께 산책하는 반려견, 사진 ${galleryIndex+1}`;$("galleryCount").textContent=`${galleryIndex+1} / ${galleryPhotos.length}`;$("galleryDots").querySelectorAll(".gallery-dot").forEach((dot,i)=>{dot.setAttribute("aria-current",String(i===galleryIndex));if(i===galleryIndex)dot.setAttribute("aria-label",`사진 ${i+1}, 선택됨`);else dot.setAttribute("aria-label",`사진 ${i+1} 보기`)})}
 $("galleryDots").innerHTML=galleryPhotos.map((_,i)=>`<button class="gallery-dot" type="button" aria-label="사진 ${i+1} 보기" aria-current="${i===0}" data-gallery-index="${i}"></button>`).join("");$("galleryPrev").addEventListener("click",()=>setGalleryPhoto(galleryIndex-1));$("galleryNext").addEventListener("click",()=>setGalleryPhoto(galleryIndex+1));$("galleryDots").querySelectorAll(".gallery-dot").forEach(dot=>dot.addEventListener("click",()=>setGalleryPhoto(Number(dot.dataset.galleryIndex))));
